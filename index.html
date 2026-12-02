@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loco Trail Comparator</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚂</text></svg>">
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1b2430; --muted:#667085; --line:#d9dee7; --accent:#1f4e78; --accent-text:#fff; --ok:#1e7a3c; --warn:#9a6700; --err:#b42318; --log:#fbfcfd; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12161c; --card:#1a2029; --text:#e8ecf2; --muted:#9aa5b5; --line:#2c3644; --accent:#5b9bd5; --accent-text:#0b1520; --ok:#5cc58a; --warn:#e3b341; --err:#ff8a80; --log:#141a22; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:10px 0; }
+  .row > label.k { width:170px; font-weight:600; }
+  .picked { color:var(--muted); font-size:.9rem; flex:1; min-width:180px; word-break:break-all; }
+  button, .btn { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--text); padding:8px 14px; border-radius:8px; cursor:pointer; }
+  button.primary { background:var(--accent); color:var(--accent-text); border-color:var(--accent); font-weight:600; padding:10px 22px; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  button.small { padding:4px 12px; }
+  input[type=number], select { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); }
+  input[type=number] { width:110px; }
+  input[type=file] { display:none; }
+  #status { font-weight:600; margin:6px 0; }
+  #stats { white-space:pre-line; color:var(--muted); font-size:.9rem; }
+  #log { background:var(--log); border:1px solid var(--line); border-radius:8px; height:240px; overflow:auto; padding:10px; font:12.5px/1.5 ui-monospace,Consolas,monospace; }
+  #log .warn { color:var(--warn); } #log .err { color:var(--err); }
+  .result { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); }
+  .result:last-child { border-bottom:0; }
+  .note { color:var(--muted); font-size:.85rem; }
+  h2 { font-size:1.05rem; margin:0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🚂 Loco Trail Comparator</h1>
+  <p class="sub">Compare locomotive event trails from two parent folders. Everything runs in your browser — your Excel files are never uploaded.</p>
+
+  <section class="card">
+    <div class="row"><label class="k">Parent Folder 1</label>
+      <label class="btn" for="p1">Choose folder…</label><input id="p1" type="file" webkitdirectory multiple>
+      <span id="p1label" class="picked">No folder selected</span></div>
+    <div class="row"><label class="k">Parent Folder 2</label>
+      <label class="btn" for="p2">Choose folder…</label><input id="p2" type="file" webkitdirectory multiple>
+      <span id="p2label" class="picked">No folder selected</span></div>
+    <div class="row"><label class="k" for="tol">Matching time tolerance</label>
+      <input id="tol" type="number" min="0" step="any" value="5">
+      <select id="unit"><option value="seconds">Seconds</option><option value="minutes">Minutes</option></select></div>
+    <div class="row"><button id="start" class="primary" disabled>Start Comparison</button></div>
+    <p class="note">Each parent folder holds one subfolder per locomotive (the first 4–6 digit number in the name is the Loco ID). Excel files (.xlsx / .xlsm) are read from Column B (Time), K (Loco ID) and S (Direction). Your browser may ask permission to upload the folder — that only reads it locally.</p>
+  </section>
+
+  <section class="card">
+    <div id="status">Select both parent folders to begin.</div>
+    <div id="stats"></div>
+    <h2 style="margin-top:14px">Processing log</h2>
+    <div id="log"></div>
+    <div class="row"><button id="saveLog" class="small">Save log</button></div>
+  </section>
+
+  <section class="card" id="downloads" hidden>
+    <h2>Results</h2>
+    <div class="row"><button id="zipAll" class="primary">Download all (.zip)</button></div>
+    <div id="results"></div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/app.js"></script>
+</body>
+</html>
