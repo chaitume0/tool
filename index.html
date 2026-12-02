@@ -50,7 +50,7 @@
       <input id="tol" type="number" min="0" step="any" value="5">
       <select id="unit"><option value="seconds">Seconds</option><option value="minutes">Minutes</option></select></div>
     <div class="row"><button id="start" class="primary" disabled>Start Comparison</button></div>
-    <p class="note">Each parent folder holds one subfolder per locomotive (the first 4–6 digit number in the name is the Loco ID). Excel files (.xlsx / .xlsm) are read from Column B (Time), K (Loco ID) and S (Direction). Your browser may ask permission to upload the folder — that only reads it locally.</p>
+    <p class="note">Each parent folder holds one subfolder per locomotive (the first 4–6 digit number in the name is the Loco ID). Excel files (.xls, .xlsx, .xlsm — including files in nested subfolders) are read from Column B (Time), K (Loco ID) and S (Direction). Your browser may ask permission to upload the folder — that only reads it locally.</p>
   </section>
 
   <section class="card">
@@ -67,6 +67,7 @@
     <div id="results"></div>
   </section>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="lib/core.js"></script>
